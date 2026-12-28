@@ -219,13 +219,15 @@
   .btn-ghost{background:var(--panel);border-color:var(--panel-brd);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--acc)}
 
+  @media(max-width:360px){nav .wrap{gap:5px;padding-left:10px;padding-right:10px}.brand{gap:6px;font-size:14px}.nav-right{gap:5px}.lang a{padding:5px 4px;font-size:11px}.nav-cta{padding:7px 7px;font-size:11.5px}.hfacts{gap:6px}.hfacts div{padding:12px 2px}}
+  @media(max-width:360px){h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.spec-row{gap:8px}.spec-row>*{min-width:0;overflow-wrap:break-word;hyphens:auto}}
   .hfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto 22px;text-align:center}
   .hfacts div{border:1px solid var(--panel-brd);background:var(--panel);border-radius:12px;padding:12px 6px}
   .hfacts b{display:block;font:600 24px/1.15 'Space Grotesk','Inter',sans-serif;white-space:nowrap}
   .hfacts span{display:block;font-size:12px;line-height:1.35;color:var(--faint);margin-top:4px;overflow-wrap:break-word}
   header h1{hyphens:manual;-webkit-hyphens:manual;text-wrap:balance}
   @media(max-width:560px){header h1{font-size:34px}header h1:lang(ru),header h1:lang(de){font-size:31px}}
-  @media(max-width:360px){header h1,header h1:lang(ru),header h1:lang(de){font-size:27px}.hfacts b{font-size:19px}.hfacts span{font-size:11px}}
+  @media(max-width:360px){header h1,header h1:lang(ru),header h1:lang(de){font-size:27px}.hfacts b{font-size:19px}.hfacts span{font-size:10px}}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
   .stat{padding:24px 22px;border:1px solid var(--panel-brd);border-radius:var(--radius);background:var(--panel);position:relative;overflow:hidden}
   .stat::after{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--acc),transparent)}
@@ -478,7 +480,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <h1><span data-i18n="hero_h1">Solar park with battery storage in Salaspils parish</span></h1>
     <div class="hfacts">
       <div><b data-i18n="hf_pv_v">3 MWp</b><span data-i18n="hf_pv">solar panels</span></div>
-      <div><b data-i18n="hf_bess_v">5 MWh</b><span data-i18n="hf_bess">batteries</span></div>
+      <div><b data-i18n="hf_bess_v">5 MWh</b><span data-i18n="hf_bess">batteries (in design)</span></div>
       <div><b data-i18n="hf_land_v">4.2 ha</b><span data-i18n="hf_land">land</span></div>
     </div>
     <p class="lead" data-i18n="hero_lead">An investment opportunity in the Baltic renewable energy sector. Industrial electricity consumers are located nearby.</p>
@@ -714,7 +716,7 @@ const I18N = {
     hero_pill:"SES pieslēgums nodots ekspluatācijā · BESS un tās pieslēgums projektēšanā",
     hero_h1:"Saules parks ar akumulatoriem Salaspils pagastā",
     hf_pv_v:"3 MWp",hf_bess_v:"5 MWh",hf_land_v:"4,2 ha",
-    hf_pv:"saules paneļi",hf_bess:"akumulatori",hf_land:"zeme",
+    hf_pv:"saules paneļi",hf_bess:"akumulatori (projektēšanā)",hf_land:"zeme",
     hero_lead:"Investīciju iespēja Baltijas atjaunīgās enerģijas sektorā. Blakus atrodas industriāli elektroenerģijas patērētāji.",
     hero_cta1:"Skatīt finanšu rādītājus",hero_cta2:"Uzzināt vairāk",
     flow_title:"Kā darbojas parks",flow_sun:"Saule",flow_pv:"Saules paneļi",flow_bess:"BESS akumulatori",flow_grid:"Sadales tīkls",
@@ -768,7 +770,7 @@ const I18N = {
     nav_project:"Project",nav_revenue:"Revenue",nav_location:"Location",nav_finance:"Financials",nav_contact:"Contact",nav_cta:"Get in touch",
     hero_pill:"SES grid connection commissioned · BESS and its connection in design",
     hero_h1:"Solar park with battery storage in Salaspils parish",
-    hf_pv:"solar panels",hf_bess:"batteries",hf_land:"land",
+    hf_pv:"solar panels",hf_bess:"batteries (in design)",hf_land:"land",
     hf_pv_v:"3 MWp",hf_bess_v:"5 MWh",hf_land_v:"4.2 ha",
     hero_lead:"An investment opportunity in the Baltic renewable energy sector. Industrial electricity consumers are located nearby.",
     hero_cta1:"View financials",hero_cta2:"Learn more",
@@ -823,7 +825,7 @@ const I18N = {
     nav_project:"Проект",nav_revenue:"Доходы",nav_location:"Расположение",nav_finance:"Финансы",nav_contact:"Контакты",nav_cta:"Связаться",
     hero_pill:"Подключение СЭС к сети введено в эксплуатацию · BESS и её подключение проектируются",
     hero_h1:"Солнечный парк с аккумуляторами в Саласпилсской волости",
-    hf_pv:"солнечные панели",hf_bess:"накопитель",hf_land:"участок",
+    hf_pv:"солнечные панели",hf_bess:"накопитель (в проекте)",hf_land:"участок",
     hf_pv_v:"3 МВт",hf_bess_v:"5 МВт·ч",hf_land_v:"4,2 га",
     hero_lead:"Инвестиционная возможность в секторе возобновляемой энергетики Балтии. Рядом расположены промышленные потребители электроэнергии.",
     hero_cta1:"Финансовые показатели",hero_cta2:"Подробнее",
@@ -878,7 +880,7 @@ const I18N = {
     nav_project:"Projekt",nav_revenue:"Erträge",nav_location:"Standort",nav_finance:"Finanzen",nav_contact:"Kontakt",nav_cta:"Kontakt aufnehmen",
     hero_pill:"SES-Netzanschluss in Betrieb · BESS und Anschluss in Planung",
     hero_h1:"Solarpark mit Batteriespeicher in der Gemeinde Salaspils",
-    hf_pv:"Solarmodule",hf_bess:"Batterien",hf_land:"Grundstück",
+    hf_pv:"Solarmodule",hf_bess:"Batterien (in Planung)",hf_land:"Grundstück",
     hf_pv_v:"3 MWp",hf_bess_v:"5 MWh",hf_land_v:"4,2 ha",
     hero_lead:"Eine Investitionsmöglichkeit im baltischen Sektor für erneuerbare Energien. In unmittelbarer Nähe befinden sich industrielle Stromverbraucher.",
     hero_cta1:"Finanzkennzahlen ansehen",hero_cta2:"Mehr erfahren",
