@@ -284,9 +284,12 @@
   .gp-card ul{margin:10px 0 0 18px;color:var(--ink);font-size:15px}
   .gp-card li{margin-bottom:6px}
   .note{font-size:12px;color:var(--faint);margin-top:14px}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#000;padding:11px 16px;border-radius:6px;font-weight:600}.skip-link:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #0d9488!important;outline-offset:2px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skip">Pāriet uz saturu</a>
 <div class="bg-fx"></div>
 <div class="grid-lines"></div>
 <div class="flow-bg" aria-hidden="true">
@@ -434,6 +437,7 @@
     <p class="lead" data-i18n="hero_lead">Investīciju iespēja Baltijas atjaunīgās enerģijas sektorā: 3 MW saules elektrostacija apvienojumā ar 5 MWh akumulatoru sistēmu 4,2 ha zemes gabalā. Blakus atrodas vairāki industriāli elektroenerģijas patērētāji, tostarp ražotnes un loģistikas noliktavas.</p>
   </div>
 </header>
+<main id="main" tabindex="-1">
 
 <section id="projekts">
   <div class="wrap split">
@@ -635,6 +639,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <span data-i18n="foot_copy">© 2026 SIA „STROIPERLIT-RIGA“ · SES + BESS parks Ļipiņas</span>
@@ -657,6 +662,7 @@ const SITE_ZOOM   = 14;
 /* ---------------- Tulkojumi LV / EN / RU ---------------- */
 const I18N = {
   lv:{
+    skip:"Pāriet uz saturu",
     nav_project:"Projekts",nav_revenue:"Ieņēmumi",nav_location:"Atrašanās vieta",nav_finance:"Finanses",nav_contact:"Kontakti",nav_cta:"Sazināties",
     hero_pill:"SES pieslēgums nodots ekspluatācijā · BESS un tās pieslēgums projektēšanā",
     hero_h1:"Saules enerģijas sistēma (SES) 3 MW + akumulatoru enerģijas uzkrāšanas sistēma (BESS) 5 MWh",
@@ -709,6 +715,7 @@ const I18N = {
     foot_disc:"Skaitļi ir indikatīvi, prognozējoši un nav auditēti; faktiskie rezultāti var būtiski atšķirties · Nav publisks piedāvājums iegādāties vērtspapīrus vai ieguldījumu konsultācija · Ieguldījumi ir saistīti ar risku, tostarp iespējamu kapitāla zaudējumu",foot_privacy:"Privātuma politika"
   },
   en:{
+    skip:"Skip to content",
     nav_project:"Project",nav_revenue:"Revenue",nav_location:"Location",nav_finance:"Financials",nav_contact:"Contact",nav_cta:"Get in touch",
     hero_pill:"SES grid connection commissioned · BESS and its connection in design",
     hero_h1:"Solar energy system (SES) 3 MW + Battery Energy Storage System (BESS) 5 MWh",
@@ -761,6 +768,7 @@ const I18N = {
     foot_disc:"Figures are indicative, forward-looking and unaudited; actual results may differ materially · Not a public offer of securities or investment advice · Investments involve risk, including possible loss of capital",foot_privacy:"Privacy policy"
   },
   ru:{
+    skip:"Перейти к содержимому",
     nav_project:"Проект",nav_revenue:"Доходы",nav_location:"Расположение",nav_finance:"Финансы",nav_contact:"Контакты",nav_cta:"Связаться",
     hero_pill:"Подключение СЭС к сети введено в эксплуатацию · BESS и её подключение проектируются",
     hero_h1:"Система солнечной энергии (СЭС) 3 МВт + аккумуляторная система накопления энергии (BESS) 5 МВт·ч",
@@ -813,6 +821,7 @@ const I18N = {
     foot_disc:"Показатели ориентировочны, носят прогнозный характер и не аудированы; фактические результаты могут существенно отличаться · Не является публичной офертой ценных бумаг и не является инвестиционной консультацией · Инвестиции связаны с риском, включая возможную потерю капитала",foot_privacy:"Политика конфиденциальности"
   },
   de:{
+    skip:"Zum Inhalt springen",
     nav_project:"Projekt",nav_revenue:"Erträge",nav_location:"Standort",nav_finance:"Finanzen",nav_contact:"Kontakt",nav_cta:"Kontakt aufnehmen",
     hero_pill:"SES-Netzanschluss in Betrieb · BESS und Anschluss in Planung",
     hero_h1:"Solarenergiesystem (SES) 3 MW + Batterie-Energiespeichersystem (BESS) 5 MWh",
@@ -878,7 +887,6 @@ function applyLang(lang){
   });
   document.querySelectorAll('#lang [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   if(marker) marker.setPopupContent(dict.map_pin);
-  try{localStorage.setItem('lipinas_lang',lang)}catch(e){}
 }
 document.getElementById('lang').addEventListener('click',e=>{
   const b=e.target.closest('a[data-lang]'); if(b){try{localStorage.setItem('lipinas_lang',b.dataset.lang)}catch(_){}}
@@ -899,6 +907,8 @@ window.addEventListener('load',()=>{
 
 /* init */
 applyLang(document.documentElement.lang);
+/* SMIL fona animācija apstājas, ja lietotājs prasa mazāk kustību */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg').forEach(x=>x.pauseAnimations&&x.pauseAnimations());}
 </script>
 </body>
 </html>
