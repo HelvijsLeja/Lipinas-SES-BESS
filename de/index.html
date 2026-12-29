@@ -749,6 +749,7 @@ const I18N = {
     loc_eyebrow:"Atrašanās vieta",loc_h2:"Salaspils pagasts",
     loc_lead:"Parks tiek veidots uz diviem zemes gabaliem — „Ļipiņas“ un „Ļipiņas 1“ — Salaspils pagastā, industriāli attīstītā teritorijā.",
     loc_f1_k:"Zemes gabali",loc_f1_v:"„Ļipiņas“ · „Ļipiņas 1“",loc_f2_k:"Kadastra Nr.",loc_f2_v:"8031 014 0020 · 8031 014 0315",loc_f3_k:"Pašvaldība",loc_f3_v:"Salaspils novads",loc_f4_k:"Pieslēgums",loc_f4_v:"Gar dzelzceļu · Sadales tīkls",
+    map_topo:"Topogrāfiskā",map_std:"Standarta",map_sat:"Satelīts",
     map_pin:"SES + BESS parks Ļipiņas — zemes gabali „Ļipiņas“ (kad. 80310140020) un „Ļipiņas 1“ (kad. 80310140315)",
     st_eyebrow:"Projekta statuss",st_h2:"Kur projekts atrodas šobrīd",
     st1_h:"Tehniskais projekts",st1_p:"SES tehniskais projekts saskaņots, saņemta SES būvatļauja",st2_h:"SES pieslēgums izbūvēts un nodots ekspluatācijā",st2_p:"SES pieslēgums AS „Sadales tīkls“ izbūvēts un nodots ekspluatācijā",
@@ -804,6 +805,7 @@ const I18N = {
     loc_eyebrow:"Location",loc_h2:"Salaspils parish",
     loc_lead:"The park spans two land plots — “Ļipiņas” and “Ļipiņas 1” — in Salaspils parish, an industrially developed area.",
     loc_f1_k:"Land plots",loc_f1_v:"“Ļipiņas” · “Ļipiņas 1”",loc_f2_k:"Cadastral No.",loc_f2_v:"8031 014 0020 · 8031 014 0315",loc_f3_k:"Municipality",loc_f3_v:"Salaspils county",loc_f4_k:"Connection",loc_f4_v:"Along railway · Sadales tīkls",
+    map_topo:"Topographic",map_std:"Standard",map_sat:"Satellite",
     map_pin:"Ļipiņas Solar + BESS park — plots “Ļipiņas” (cad. 80310140020) and “Ļipiņas 1” (cad. 80310140315)",
     st_eyebrow:"Project status",st_h2:"Where the project stands today",
     st1_h:"Technical design",st1_p:"SES technical design approved, SES building permit obtained",st2_h:"SES grid connection built and commissioned",st2_p:"SES connection to AS “Sadales tīkls” built and commissioned",
@@ -859,6 +861,7 @@ const I18N = {
     loc_eyebrow:"Расположение",loc_h2:"Саласпилсская волость",
     loc_lead:'Парк создаётся на двух земельных участках — «Ļipiņas» и «Ļipiņas 1» — в Саласпилсской волости, промышленно развитой зоне.',
     loc_f1_k:"Земельные участки",loc_f1_v:"«Ļipiņas» · «Ļipiņas 1»",loc_f2_k:"Кадастр. №",loc_f2_v:"8031 014 0020 · 8031 014 0315",loc_f3_k:"Самоуправление",loc_f3_v:"Саласпилсский край",loc_f4_k:"Подключение",loc_f4_v:"Вдоль ж/д · Sadales tīkls",
+    map_topo:"Топографическая",map_std:"Стандартная",map_sat:"Спутник",
     map_pin:"Парк СЭС + BESS Ļipiņas — участки «Ļipiņas» (кад. 80310140020) и «Ļipiņas 1» (кад. 80310140315)",
     st_eyebrow:"Статус проекта",st_h2:"На каком этапе проект сейчас",
     st1_h:"Технический проект",st1_p:"Техпроект СЭС согласован, получено разрешение на строительство СЭС",st2_h:"Подключение СЭС построено и введено в эксплуатацию",st2_p:"Подключение СЭС к AS «Sadales tīkls» построено и введено в эксплуатацию",
@@ -914,6 +917,7 @@ const I18N = {
     loc_eyebrow:"Standort",loc_h2:"Gemeinde Salaspils",
     loc_lead:"Der Park erstreckt sich über zwei Grundstücke — „Ļipiņas“ und „Ļipiņas 1“ — in der Gemeinde Salaspils, einem industriell entwickelten Gebiet.",
     loc_f1_k:"Grundstücke",loc_f1_v:"„Ļipiņas“ · „Ļipiņas 1“",loc_f2_k:"Katasternr.",loc_f2_v:"8031 014 0020 · 8031 014 0315",loc_f3_k:"Gemeinde",loc_f3_v:"Bezirk Salaspils",loc_f4_k:"Anschluss",loc_f4_v:"Entlang der Bahn · Sadales tīkls",
+    map_topo:"Topografisch",map_std:"Standard",map_sat:"Satellit",
     map_pin:"Ļipiņas Solar + BESS Park — Grundstücke „Ļipiņas“ (Kat. 80310140020) und „Ļipiņas 1“ (Kat. 80310140315)",
     st_eyebrow:"Projektstatus",st_h2:"Wo das Projekt heute steht",
     st1_h:"Technischer Entwurf",st1_p:"Technischer Entwurf der SES genehmigt, Baugenehmigung für die SES erhalten",st2_h:"SES-Netzanschluss gebaut und in Betrieb genommen",st2_p:"SES-Anschluss an AS „Sadales tīkls“ errichtet und in Betrieb genommen",
@@ -963,7 +967,8 @@ window.addEventListener('load',()=>{
   const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'});
   const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'});
   topo.addTo(map);
-  L.control.layers({'Topogrāfiskā':topo,'Standarta':osm,'Satelīts':sat},null,{position:'topright',collapsed:false}).addTo(map);
+  const t=I18N[document.documentElement.lang]||I18N.lv;
+  L.control.layers({[t.map_topo]:topo,[t.map_std]:osm,[t.map_sat]:sat},null,{position:'topright',collapsed:false}).addTo(map);
   const icon=L.divIcon({className:'',html:'<div style="width:20px;height:20px;border-radius:50%;background:#3ee0c8;border:3px solid #052018;box-shadow:0 0 0 4px rgba(62,224,200,.35),0 0 14px #3ee0c8"></div>',iconSize:[20,20],iconAnchor:[10,10]});
   marker=L.marker(SITE_COORDS,{icon}).addTo(map).bindPopup(I18N.lv.map_pin);
   L.circle(SITE_COORDS,{radius:450,color:'#3ee0c8',weight:1,fillColor:'#3ee0c8',fillOpacity:.08}).addTo(map);
